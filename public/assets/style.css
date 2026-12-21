@@ -389,6 +389,16 @@ body.inventory-app{min-height:100vh;background:#f2f5f7;color:#273744}
 .page-app th{background:#f6f5ff;color:#686680}
 .page-app tr:hover td{background:#faf9ff}
 .page-app .ai-badge{border-color:#e1dff6;background:#f7f6ff;color:#5145d7}
+.page-app .chat-intro{background:linear-gradient(90deg,#f7f6ff,#fff)}
+.page-app .chat-avatar{background:#f0efff;color:#6257e8}
+.page-app .chat-content{background:#faf9ff}
+.page-app .assistant-bubble.response{border-color:#e8e6f5;background:#f3f2ff}
+.page-app .chat-form button{background:#6257e8}
+.transaction-status{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:700}
+.transaction-status.completed{background:#e8f7ef;color:#24784c}
+.transaction-status.pending{background:#fff4dc;color:#94620c}
+.transaction-status.cancelled{background:#fdebed;color:#a53e4a}
+.transaction-status.unknown{background:#f0eff5;color:#686680}
 .auth-page{background-image:linear-gradient(115deg,rgba(24,22,57,.8),rgba(83,70,200,.42)),url("auth-login.png")}
 .auth-page .brand-mark,.auth-page .auth-icon{background:linear-gradient(145deg,#8277ff,#5145d7)}
 .auth-card .full-button{background:#6257e8}
@@ -432,6 +442,7 @@ body.inventory-app{min-height:100vh;background:#f2f5f7;color:#273744}
 .page-app .theme-toggle{border-color:#e1dff6;background:#fff;color:#5549cf}
 .page-app .theme-toggle:hover{background:#f3f1ff}
 .auth-page .top{height:auto;min-height:74px}
+a:focus-visible,button:focus-visible{outline:3px solid #8277ff;outline-offset:3px}
 @media(max-width:560px){.auth-page .top{min-height:66px;padding:10px 14px;align-items:flex-start}.login-header-actions{max-width:62%;flex-wrap:wrap;justify-content:flex-end;gap:6px}.login-header-actions .text-link{font-size:10px}.login-header-actions .theme-toggle-label{display:none}}
 
 :root[data-theme="dark"] body{background:#10111f;color:#ecebfa}
@@ -457,6 +468,10 @@ body.inventory-app{min-height:100vh;background:#f2f5f7;color:#273744}
 :root[data-theme="dark"] .inventory-data th,:root[data-theme="dark"] .page-app th{background:#202138;color:#b8b6ce}
 :root[data-theme="dark"] .inventory-data td,:root[data-theme="dark"] .page-app td{border-color:#30314c;color:#d1d0e0}
 :root[data-theme="dark"] .page-app tr:hover td{background:#22223a}
+:root[data-theme="dark"] .transaction-status.completed{background:#173d2b;color:#9be0b6}
+:root[data-theme="dark"] .transaction-status.pending{background:#463718;color:#f2d394}
+:root[data-theme="dark"] .transaction-status.cancelled{background:#48252d;color:#ffadb5}
+:root[data-theme="dark"] .transaction-status.unknown{background:#2b2b42;color:#c0bddb}
 :root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .search-box{border-color:#3a3b56;background:#17182a;color:#ecebfa}
 :root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#9291a9}
 :root[data-theme="dark"] .page-app .button-link,:root[data-theme="dark"] .page-app button:not(.header-link){color:#fff}

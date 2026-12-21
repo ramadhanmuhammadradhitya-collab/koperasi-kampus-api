@@ -169,12 +169,37 @@ function updateDate() {
 
 function transactionTable(items) {
   if (!items.length) return '<p class="empty-state">Belum ada transaksi.</p>';
-  return `<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Pembeli</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead><tbody>${items.map(item => `<tr><td>${esc(item.invoice_no)}</td><td>${esc(item.member_name || 'Pembeli umum')}</td><td>${esc(item.created_at)}</td><td>${money(item.total)}</td><td>${esc(item.status)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Pembeli</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead><tbody>${items.map(item => `<tr><td>${esc(item.invoice_no)}</td><td>${esc(item.member_name || 'Pembeli umum')}</td><td>${formatDateTime(item.created_at)}</td><td>${money(item.total)}</td><td><span class="transaction-status ${transactionStatusClass(item.status)}">${esc(transactionStatus(item.status))}</span></td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function memberTable(items) {
   if (!items.length) return '<p class="empty-state">Belum ada data anggota.</p>';
   return `<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama</th><th>Email</th><th>Telepon</th></tr></thead><tbody>${items.map(member => `<tr><td>${esc(member.member_code)}</td><td>${esc(member.full_name)}</td><td>${esc(member.email || '-')}</td><td>${esc(member.phone || '-')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function formatDateTime(value) {
+  const date = new Date(String(value || '').replace(' ', 'T'));
+  if (Number.isNaN(date.getTime())) return esc(value || '-');
+  return new Intl.DateTimeFormat('id-ID', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(date);
+}
+
+function transactionStatus(status) {
+  return ({
+    completed: 'Selesai',
+    pending: 'Menunggu',
+    cancelled: 'Dibatalkan',
+  })[status] || status;
+}
+
+function transactionStatusClass(status) {
+  return ({
+    completed: 'completed',
+    pending: 'pending',
+    cancelled: 'cancelled',
+  })[status] || 'unknown';
 }
 
 async function loadChatHistory() {
@@ -576,10 +601,13 @@ listen('#sale-form', 'submit', async event => {
 listen('#transaction-form', 'submit', async event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
+  const memberId = form.get('member_id');
+  const body = { items: [{ product_id: Number(form.get('product_id')), quantity: Number(form.get('quantity')) }] };
+  if (memberId) body.member_id = Number(memberId);
   try {
     const result = await req('/transactions', {
       method: 'POST',
-      body: JSON.stringify({ items: [{ product_id: Number(form.get('product_id')), quantity: Number(form.get('quantity')) }] }),
+      body: JSON.stringify(body),
     });
     notice($('#transaction-message'), `Transaksi berhasil: ${result.data.invoice_no} · ${money(result.data.total)}`, 'success');
     await Promise.all([loadProducts(), loadTransactions()]);
