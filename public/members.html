@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Anggota · Koperasi Kampus</title><link rel="stylesheet" href="assets/style.css"></head>
+<body data-auth-required="admin" class="inventory-app page-app">
+  <header class="app-header">
+    <a class="brand app-brand" href="index.html"><span class="brand-mark">⌂</span><span>Koperasi Kampus<small id="today-label">Memuat tanggal...</small></span></a>
+    <div class="app-actions" role="navigation" aria-label="Navigasi utama">
+      <a class="header-link" href="index.html">Dashboard</a><a class="header-link" href="products.html">Produk &amp; Stok</a><a class="header-link" href="members.html" aria-current="page">Anggota</a><a class="header-link" href="transactions.html">Transaksi</a><a class="header-link" href="reports.html">Laporan</a><a class="header-link" href="chatbot.html">Chatbot AI</a><button id="chatbot-toggle" class="header-link chatbot-quick-link" type="button" aria-controls="chatbot-drawer" aria-expanded="false"><span aria-hidden="true">✧</span> Chat cepat</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-toggle-label">Gelap</span></button><div class="profile-pill"><span id="profile-initial" class="profile-initial">P</span><span><strong id="user-label">Pengurus</strong><small>Pengurus Koperasi</small></span></div><button id="logout" class="logout-button"><span aria-hidden="true">⇥</span> Keluar</button>
+    </div>
+  </header>
+  <main class="page-main"><div class="page-heading"><div><span class="eyebrow">DATA KOPERASI</span><h1>Anggota</h1><p>Daftar anggota koperasi kampus.</p><div class="page-connection"><span class="connection-dot"></span><span id="api-status">Memeriksa koneksi API...</span></div></div><input id="member-search" class="search-input" placeholder="Cari nama atau kode..." aria-label="Cari anggota"></div>
+    <section class="panel"><div id="members-table">Login untuk melihat data anggota.</div></section>
+    <section class="panel admin-only" id="member-admin-panel" hidden><h2>Tambah anggota</h2><p>Masukkan informasi anggota baru.</p><form id="member-form" class="form-grid"><label>Kode anggota<input name="member_code" required placeholder="AGT-002"></label><label>Nama lengkap<input name="full_name" required></label><label>Email<input name="email" type="email"></label><label>Nomor telepon<input name="phone"></label><button>Tambah anggota</button></form><div id="member-message" class="notice" role="status"></div></section>
+  </main>
+  <div id="chatbot-overlay" class="chatbot-overlay" hidden></div>
+  <aside id="chatbot-drawer" class="chatbot-drawer" aria-labelledby="chatbot-drawer-title" aria-hidden="true" hidden>
+    <div class="chatbot-drawer-header"><div class="chatbot-drawer-brand"><span class="chatbot-bot-icon" aria-hidden="true">✦</span><div><strong id="chatbot-drawer-title">Asisten Koperasi</strong><small>Koperasi Kampus · AI</small><a class="chatbot-page-link" href="chatbot.html">Buka halaman Chatbot →</a></div></div><button id="chatbot-close" class="chatbot-close" type="button" aria-label="Tutup chatbot">×</button></div>
+    <div class="chatbot-drawer-intro"><span class="assistant-status-dot"></span>Siap membantu koperasi</div>
+    <div class="chatbot-drawer-body">
+      <div id="chat-messages" class="chat-messages" aria-live="polite"><div class="assistant-bubble">Halo! Saya bisa membantu menjawab pertanyaan tentang koperasi, ide promosi, atau deskripsi produk. Apa yang ingin Anda tanyakan?</div></div>
+      <div id="chatbot-suggestions" class="chatbot-suggestions"><button type="button" data-chat-prompt="Buatkan ide promosi sederhana untuk koperasi kampus minggu ini.">✧ Ide promosi</button><button type="button" data-chat-prompt="Bantu saya menentukan barang koperasi yang perlu segera di-restock.">▣ Cek stok</button></div>
+      <form id="ai-form" class="chat-form chatbot-drawer-form"><label class="visually-hidden" for="chat-message">Pertanyaan untuk AI</label><textarea id="chat-message" name="message" rows="1" maxlength="2000" required placeholder="Tanyakan apa saja..."></textarea><button type="submit" aria-label="Kirim pertanyaan">↑</button></form>
+      <p class="chatbot-drawer-hint">AI bisa keliru. Periksa kembali saran penting.</p><div id="ai-message" class="chatbot-drawer-notice" role="status"></div>
+    </div>
+  </aside>
+  <footer>Koperasi Kampus · Sistem informasi koperasi</footer><script src="assets/app.js"></script>
+</body></html>

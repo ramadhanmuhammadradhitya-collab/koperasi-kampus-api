@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koperasi Kampus — Dashboard</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-auth-required="admin" class="inventory-app">
+  <header class="app-header">
+    <a class="brand app-brand" href="index.html"><span class="brand-mark">⌂</span><span>Koperasi Kampus<small id="today-label">Memuat tanggal...</small></span></a>
+    <div class="app-actions">
+      <a class="header-link" href="index.html" aria-current="page">Dashboard</a>
+      <a class="header-link" href="products.html">Produk &amp; Stok</a>
+      <a class="header-link" href="members.html">Anggota</a>
+      <a class="header-link" href="transactions.html">Transaksi</a>
+      <a class="header-link" href="reports.html">Laporan</a>
+      <button id="chatbot-toggle" class="header-link chatbot-quick-link" type="button" aria-controls="chatbot-drawer" aria-expanded="false"><span aria-hidden="true">✧</span> Chatbot AI</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-toggle-label">Gelap</span></button>
+      <div class="profile-pill"><span id="profile-initial" class="profile-initial">P</span><span><strong id="user-label">Pengurus</strong><small>Pengurus Koperasi</small></span></div>
+      <button id="logout" class="logout-button"><span aria-hidden="true">⇥</span> Keluar</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-stats" aria-label="Ringkasan stok">
+      <article class="summary-card"><div><span>Total Jenis Barang</span><strong id="stat-products">—</strong><small id="stat-categories">kategori aktif</small></div><span class="summary-icon teal">◇</span></article>
+      <article class="summary-card"><div><span>Stok Aman</span><strong id="stat-stock-safe">—</strong><small>Di atas batas minimum</small></div><span class="summary-icon green">✓</span></article>
+      <article class="summary-card"><div><span>Hampir Habis / Habis</span><strong id="stat-stock-risk">—</strong><small id="stat-stock-breakdown">Perlu diperiksa</small></div><span class="summary-icon amber">△</span></article>
+      <article class="summary-card"><div><span>Nilai Total Stok</span><strong id="stat-stock-value">—</strong><small>Estimasi harga × stok</small></div><span class="summary-icon slate">＄</span></article>
+    </section>
+
+    <section class="stock-alert-section">
+      <div class="stock-alert-heading"><div><span class="alert-mark">⚠</span><div><h2>Daftar Barang Hampir Habis & Habis (<span id="low-stock-count">0</span>)</h2><p>Produk dengan stok di bawah atau sama dengan batas minimum.</p></div></div><button id="filter-low-stock" class="outline-button" type="button">Filter di tabel</button></div>
+      <div id="low-stock-list" class="low-stock-list"><p>Memuat stok...</p></div>
+    </section>
+
+    <section class="dashboard-workspace">
+      <section class="inventory-panel app-panel">
+        <div class="panel-heading"><div><span class="heading-icon">☷</span><div><h2>Data Barang Koperasi</h2><p>Klik nama barang untuk melihat riwayat penjualan & pembatalan</p></div></div><button id="open-product-dialog" class="primary-button" type="button"><span aria-hidden="true">＋</span> Tambah Barang</button></div>
+        <div class="inventory-tools">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Cari nama barang..." aria-label="Cari nama barang"></label>
+          <div id="category-filters" class="category-filters" aria-label="Filter kategori"></div>
+          <label class="stock-filter-label"><span class="visually-hidden">Filter stok</span><select id="stock-filter"><option value="all">Semua stok</option><option value="risk">Perlu restock</option><option value="low">Hampir habis</option><option value="out">Habis</option><option value="safe">Stok aman</option></select></label>
+        </div>
+        <div id="inventory-table" class="inventory-table"><p>Memuat data barang...</p></div>
+      </section>
+
+      <aside class="right-column">
+        <section class="sale-panel app-panel">
+          <div class="panel-heading"><div><span class="heading-icon cart-icon">🛒</span><div><h2>Transaksi Penjualan</h2><p>Stok otomatis berkurang setelah disimpan</p></div></div></div>
+          <form id="sale-form">
+            <label class="field-label" for="sale-product">Pilih Barang</label>
+            <div class="sale-picker"><select id="sale-product" aria-label="Pilih barang"></select><button id="add-sale-item" class="outline-button" type="button">Tambah</button></div>
+            <small class="field-help">Barang dengan stok 0 (Habis) tidak dapat dipilih.</small>
+            <div id="sale-cart" class="sale-cart"><p class="empty-cart">Belum ada barang dipilih.</p></div>
+            <div class="sale-total"><span>Total Harga</span><strong id="sale-total">Rp 0</strong></div>
+            <button id="save-sale" class="primary-button full-button" type="submit" disabled>Simpan Penjualan</button>
+          </form>
+          <div id="sale-message" class="notice" role="status"></div>
+        </section>
+
+        <section class="recommend-panel app-panel">
+          <div class="panel-heading"><div><span class="heading-icon ai-icon">✧</span><div><h2>AI Rekomendasi Belanja</h2><p>Saran otomatis sesuai stok tersedia & budget pembeli</p></div></div></div>
+          <form id="recommend-form" class="recommend-form">
+            <div class="preset-chips"><button type="button" class="preset-chip" data-needs="Ujian + camilan" data-budget="20000">Ujian + camilan (20rb)</button><button type="button" class="preset-chip" data-needs="Praktikum" data-budget="40000">Praktikum (40rb)</button><button type="button" class="preset-chip" data-needs="Sarapan" data-budget="15000">Sarapan (15rb)</button></div>
+            <label class="field-label" for="recommend-needs">Kebutuhan Pembeli</label>
+            <textarea id="recommend-needs" name="needs" rows="2" required placeholder="Contoh: butuh alat tulis untuk mencatat kuliah dan minum..."></textarea>
+            <label class="field-label" for="recommend-budget">Budget Pembeli (Rp)</label>
+            <input id="recommend-budget" name="budget" type="number" min="0" step="500" required placeholder="Contoh: 25000">
+            <button id="recommend-submit" class="ai-button full-button" type="submit"><span aria-hidden="true">✧</span> Minta Saran AI</button>
+          </form>
+          <div id="recommend-message" class="notice" role="status"></div>
+          <div id="recommend-answer" class="recommend-answer" hidden></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="app-panel recent-panel">
+      <div class="panel-heading"><div><span class="heading-icon">↗</span><div><h2>Transaksi Terbaru</h2><p>Penjualan koperasi terkini</p></div></div><a class="text-link" href="transactions.html">Lihat riwayat →</a></div>
+      <div id="dashboard-transactions">Memuat transaksi...</div>
+    </section>
+    <div id="api-status" class="dashboard-api-status" role="status"></div>
+  </main>
+
+  <dialog id="product-dialog" class="product-dialog">
+    <form id="product-form" class="product-dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">KATALOG KOPERASI</span><h2>Tambah Barang</h2></div><button id="close-product-dialog" class="icon-button" type="button" aria-label="Tutup">×</button></div>
+      <label>SKU / Kode Barang<input name="sku" required maxlength="40" placeholder="ATK-003"></label>
+      <label>Nama Barang<input name="name" required maxlength="120" placeholder="Nama barang"></label>
+      <label>Kategori<input name="category" required maxlength="80" placeholder="Alat Tulis"></label>
+      <div class="dialog-field-row"><label>Harga (Rp)<input name="price" type="number" min="0" step="100" required></label><label>Stok awal<input name="stock" type="number" min="0" required></label></div>
+      <label>Batas minimum stok<input name="min_stock" type="number" min="0" value="5" required></label>
+      <label>Deskripsi<input name="description" maxlength="500" placeholder="Opsional"></label>
+      <div class="dialog-actions"><button class="outline-button" id="cancel-product-dialog" type="button">Batal</button><button class="primary-button" type="submit">Simpan Barang</button></div>
+      <div id="product-message" class="notice" role="status"></div>
+    </form>
+  </dialog>
+  <div id="chatbot-overlay" class="chatbot-overlay" hidden></div>
+  <aside id="chatbot-drawer" class="chatbot-drawer" aria-labelledby="chatbot-drawer-title" aria-hidden="true" hidden>
+    <div class="chatbot-drawer-header">
+      <div class="chatbot-drawer-brand"><span class="chatbot-bot-icon" aria-hidden="true">✦</span><div><strong id="chatbot-drawer-title">Asisten Koperasi</strong><small>Koperasi Kampus · AI</small><a class="chatbot-page-link" href="chatbot.html">Buka halaman Chatbot →</a></div></div>
+      <button id="chatbot-close" class="chatbot-close" type="button" aria-label="Tutup chatbot">×</button>
+    </div>
+    <div class="chatbot-drawer-intro"><span class="assistant-status-dot"></span>Siap membantu koperasi</div>
+    <div class="chatbot-drawer-body">
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="assistant-bubble">Halo! Saya bisa membantu menjawab pertanyaan tentang koperasi, ide promosi, atau deskripsi produk. Apa yang ingin Anda tanyakan?</div>
+      </div>
+      <div id="chatbot-suggestions" class="chatbot-suggestions">
+        <button type="button" data-chat-prompt="Buatkan ide promosi sederhana untuk koperasi kampus minggu ini.">✧ Ide promosi</button>
+        <button type="button" data-chat-prompt="Bantu saya menentukan barang koperasi yang perlu segera di-restock.">▣ Cek stok</button>
+      </div>
+      <form id="ai-form" class="chat-form chatbot-drawer-form">
+        <label class="visually-hidden" for="chat-message">Pertanyaan untuk AI</label>
+        <textarea id="chat-message" name="message" rows="1" maxlength="2000" required placeholder="Tanyakan apa saja..."></textarea>
+        <button type="submit" aria-label="Kirim pertanyaan">↑</button>
+      </form>
+      <p class="chatbot-drawer-hint">AI bisa keliru. Periksa kembali saran penting.</p>
+      <div id="ai-message" class="chatbot-drawer-notice" role="status"></div>
+    </div>
+  </aside>
+  <footer class="dashboard-footer">Koperasi Kampus · Pengelolaan stok dan penjualan</footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

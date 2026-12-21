@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Koperasi Kampus API",
+    "description": "Koleksi uji API untuk proyek UAS. Atur base_url dan jalankan Login sebelum endpoint yang membutuhkan token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"base_url","value":"http://koperasi-kampus-api.test"},
+    {"key":"token","value":""}
+  ],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{base_url}}/api/health"}},
+    {"name":"Login Admin","event":[{"listen":"test","script":{"exec":["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"],"type":"text/javascript"}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"admin\",\n  \"password\": \"Admin123!\"\n}"},"url":"{{base_url}}/api/login"}},
+    {"name":"Me","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url}}/api/me"}},
+    {"name":"List Products","request":{"method":"GET","url":"{{base_url}}/api/products"}},
+    {"name":"Add Product","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"sku\": \"ATK-003\",\n  \"name\": \"Pensil\",\n  \"description\": \"Pensil HB\",\n  \"price\": 2000,\n  \"stock\": 30\n}"},"url":"{{base_url}}/api/products"}},
+    {"name":"List Members","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url}}/api/members"}},
+    {"name":"Add Member","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"member_code\": \"AGT-002\",\n  \"full_name\": \"Nama Anggota\",\n  \"email\": \"anggota@example.com\",\n  \"phone\": \"08123456789\"\n}"},"url":"{{base_url}}/api/members"}},
+    {"name":"Create Transaction","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"items\": [{\"product_id\": 1, \"quantity\": 2}]\n}"},"url":"{{base_url}}/api/transactions"}},
+    {"name":"List Transactions","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url}}/api/transactions"}},
+    {"name":"Ask AI","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"message\": \"Bantu buat deskripsi singkat untuk produk tumbler kampus.\"\n}"},"url":"{{base_url}}/api/ai/chat"}}
+  ]
+}

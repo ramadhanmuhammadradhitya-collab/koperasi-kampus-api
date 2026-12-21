@@ -1,0 +1,14 @@
+{
+  "name": "kampus/koperasi-kampus-api",
+  "description": "Sistem Informasi Koperasi Kampus berbasis PHP Native dan MySQL untuk praktikum API",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-json": "*"
+  },
+  "scripts": {
+    "check": "php -l index.php"
+  }
+}
