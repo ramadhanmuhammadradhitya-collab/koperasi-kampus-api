@@ -9,7 +9,7 @@ Base URL untuk virtual host Laragon: `http://koperasi-kampus-api.test`
 | POST | `/api/login` | Tidak | Login pengurus (admin) dan memperoleh token | `{"username":"admin","password":"Admin123!"}` |
 | GET | `/api/me` | Bearer | Profil akun aktif | — |
 | GET | `/api/products?q=buku` | Tidak | Katalog/pencarian produk dengan kategori dan stok minimum | — |
-| POST | `/api/products` | Admin | Menambah produk | `{"sku":"ATK-003","name":"Pensil","category":"Alat Tulis","price":2000,"stock":30,"min_stock":5}` |
+| POST | `/api/products` | Admin | Menambah produk (SKU harus unik; SKU duplikat menghasilkan HTTP 409) | `{"sku":"ATK-006","name":"Pensil","category":"Alat Tulis","price":2000,"stock":30,"min_stock":5}` |
 | PATCH | `/api/products?id=1` | Admin | Mengubah produk | `{"price":6500,"stock":40,"min_stock":5}` |
 | DELETE | `/api/products?id=1` | Admin | Menonaktifkan produk | — |
 | GET | `/api/members?q=demo` | Bearer | Admin melihat semua anggota; akun anggota hanya melihat datanya sendiri | — |

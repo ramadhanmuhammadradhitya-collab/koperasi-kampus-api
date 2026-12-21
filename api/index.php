@@ -66,7 +66,15 @@ if ($path === '/api/products' && method()==='POST') {
   requireAdmin();$d=inputJson();$sku=requiredString($d,'sku',40);$name=requiredString($d,'name',120);$category=trim((string)($d['category']??'Lainnya'));$price=money($d['price']??null);$stock=filter_var($d['stock']??null,FILTER_VALIDATE_INT);$minStock=filter_var($d['min_stock']??5,FILTER_VALIDATE_INT);
   if($category===''||mb_strlen($category)>80)jsonResponse(['success'=>false,'message'=>'Kategori wajib diisi (maksimal 80 karakter).'],422);
   if($stock===false||$stock<0||$minStock===false||$minStock<0)jsonResponse(['success'=>false,'message'=>'Stok dan batas minimum harus bilangan bulat nol atau lebih.'],422);
-  db()->prepare('INSERT INTO products(sku,name,description,category,price,stock,min_stock) VALUES(?,?,?,?,?,?,?)')->execute([$sku,$name,trim((string)($d['description']??''))?:null,$category,$price,$stock,$minStock]);jsonResponse(['success'=>true,'message'=>'Produk ditambahkan','id'=>(int)db()->lastInsertId()],201);
+  try {
+    db()->prepare('INSERT INTO products(sku,name,description,category,price,stock,min_stock) VALUES(?,?,?,?,?,?,?)')->execute([$sku,$name,trim((string)($d['description']??''))?:null,$category,$price,$stock,$minStock]);
+  } catch (PDOException $error) {
+    if ((int)($error->errorInfo[1] ?? 0) === 1062) {
+      jsonResponse(['success'=>false,'message'=>'SKU sudah digunakan. Gunakan SKU lain.'],409);
+    }
+    throw $error;
+  }
+  jsonResponse(['success'=>true,'message'=>'Produk ditambahkan','id'=>(int)db()->lastInsertId()],201);
 }
 if ($path === '/api/products' && method()==='PATCH') {
   requireAdmin();$id=filter_var($_GET['id']??null,FILTER_VALIDATE_INT);if(!$id)jsonResponse(['success'=>false,'message'=>'Parameter id wajib berupa angka.'],422);$d=inputJson();
