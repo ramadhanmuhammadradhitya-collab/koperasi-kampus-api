@@ -441,6 +441,8 @@ body.inventory-app{min-height:100vh;background:#f2f5f7;color:#273744}
 
 .page-app .theme-toggle{border-color:#e1dff6;background:#fff;color:#5549cf}
 .page-app .theme-toggle:hover{background:#f3f1ff}
+.inventory-app .app-actions button.theme-toggle,.page-app .app-actions button.theme-toggle{border-color:#e1dff6;background:#fff;color:#5145d7}
+.inventory-app .app-actions button.theme-toggle:hover,.page-app .app-actions button.theme-toggle:hover{background:#f3f1ff}
 .auth-page .top{height:auto;min-height:74px}
 a:focus-visible,button:focus-visible{outline:3px solid #8277ff;outline-offset:3px}
 @media(max-width:560px){.auth-page .top{min-height:66px;padding:10px 14px;align-items:flex-start}.login-header-actions{max-width:62%;flex-wrap:wrap;justify-content:flex-end;gap:6px}.login-header-actions .text-link{font-size:10px}.login-header-actions .theme-toggle-label{display:none}}
@@ -467,6 +469,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #8277ff;outline-offset:3p
 :root[data-theme="dark"] .low-stock-card small{color:#aaa5ae}
 :root[data-theme="dark"] .inventory-data th,:root[data-theme="dark"] .page-app th{background:#202138;color:#b8b6ce}
 :root[data-theme="dark"] .inventory-data td,:root[data-theme="dark"] .page-app td{border-color:#30314c;color:#d1d0e0}
+:root[data-theme="dark"] .inventory-data tr.low{background:#292315}
+:root[data-theme="dark"] .inventory-data tr.out{background:#291c22}
+:root[data-theme="dark"] .inventory-data td:first-child strong{color:#eeedfb}
+:root[data-theme="dark"] .inventory-data td:first-child small,:root[data-theme="dark"] .inventory-data .stock-min{color:#b8b6ce}
+:root[data-theme="dark"] .inventory-data .category-tag{background:#292844;color:#d0ccff}
+:root[data-theme="dark"] .inventory-data .stock-meter{background:#343550}
+:root[data-theme="dark"] .inventory-data .small-link{color:#c0bddb}
+:root[data-theme="dark"] .inventory-app .app-actions button.theme-toggle,:root[data-theme="dark"] .page-app .app-actions button.theme-toggle{border-color:#393954;background:#1a1b30;color:#d0ccff}
+:root[data-theme="dark"] .inventory-app .app-actions button.theme-toggle:hover,:root[data-theme="dark"] .page-app .app-actions button.theme-toggle:hover{background:#25263c}
 :root[data-theme="dark"] .page-app tr:hover td{background:#22223a}
 :root[data-theme="dark"] .transaction-status.completed{background:#173d2b;color:#9be0b6}
 :root[data-theme="dark"] .transaction-status.pending{background:#463718;color:#f2d394}
