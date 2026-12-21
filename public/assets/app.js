@@ -327,12 +327,16 @@ function renderProducts() {
 }
 
 function renderSaleOptions() {
-  const select = $('#sale-product');
-  if (!select) return;
   const available = products.filter(product => Number(product.stock) > 0);
-  select.innerHTML = available.length
-    ? available.map(product => `<option value="${product.id}">${esc(product.name)} — ${money(product.price)} (stok ${Number(product.stock)})</option>`).join('')
-    : '<option value="">Tidak ada stok tersedia</option>';
+  const options = available.map(product => `<option value="${product.id}">${esc(product.name)} — ${money(product.price)} (stok ${Number(product.stock)})</option>`).join('');
+  const emptyOption = '<option value="">Tidak ada stok tersedia</option>';
+  const saleSelect = $('#sale-product');
+  if (saleSelect) saleSelect.innerHTML = options || emptyOption;
+  const transactionSelect = $('#transaction-product');
+  if (transactionSelect) {
+    transactionSelect.innerHTML = options || emptyOption;
+    transactionSelect.disabled = !available.length;
+  }
   const addButton = $('#add-sale-item');
   if (addButton) addButton.disabled = !available.length;
 }
@@ -386,17 +390,27 @@ async function loadProducts() {
 
 async function loadMembers() {
   const box = $('#members-table');
-  if (!box) return;
   try {
     const query = $('#member-search')?.value.trim() || '';
     members = (await req('/members' + (query ? `?q=${encodeURIComponent(query)}` : ''))).data;
-    box.innerHTML = memberTable(members);
+    if (box) box.innerHTML = memberTable(members);
     const count = $('#stat-members');
     if (count) count.textContent = members.length;
     const memberSelect = $('#transaction-member');
-    if (memberSelect) memberSelect.innerHTML = members.map(member => `<option value="${member.id}">${esc(member.full_name)} (${esc(member.member_code)})</option>`).join('');
+    if (memberSelect) {
+      memberSelect.innerHTML = members.length
+        ? members.map(member => `<option value="${member.id}">${esc(member.full_name)} (${esc(member.member_code)})</option>`).join('')
+        : '<option value="">Belum ada anggota</option>';
+      memberSelect.disabled = !members.length;
+    }
   } catch (error) {
-    box.textContent = error.message;
+    if (box) box.textContent = error.message;
+    const memberSelect = $('#transaction-member');
+    if (memberSelect) {
+      memberSelect.replaceChildren();
+      memberSelect.disabled = true;
+    }
+    if (!box) notice($('#transaction-message'), error.message, 'error');
   }
 }
 
@@ -538,16 +552,17 @@ listen('#cancel-product-dialog', 'click', () => $('#product-dialog')?.close());
 
 listen('#product-form', 'submit', async event => {
   event.preventDefault();
-  const form = Object.fromEntries(new FormData(event.currentTarget));
+  const formElement = event.currentTarget;
+  const form = Object.fromEntries(new FormData(formElement));
   form.price = Number(form.price);
   form.stock = Number(form.stock);
   form.min_stock = Number(form.min_stock || 0);
-  const button = event.currentTarget.querySelector('button[type="submit"],button:not([type])');
+  const button = formElement.querySelector('button[type="submit"],button:not([type])');
   if (button) button.disabled = true;
   try {
     await req('/products', { method: 'POST', body: JSON.stringify(form) });
     notice($('#product-message'), 'Barang berhasil ditambahkan.', 'success');
-    event.currentTarget.reset();
+    formElement.reset();
     $('#product-dialog')?.close();
     await loadProducts();
   } catch (error) {
@@ -618,14 +633,19 @@ listen('#transaction-form', 'submit', async event => {
 
 listen('#member-form', 'submit', async event => {
   event.preventDefault();
-  const form = Object.fromEntries(new FormData(event.currentTarget));
+  const formElement = event.currentTarget;
+  const form = Object.fromEntries(new FormData(formElement));
+  const button = formElement.querySelector('button[type="submit"],button:not([type])');
+  if (button) button.disabled = true;
   try {
     await req('/members', { method: 'POST', body: JSON.stringify(form) });
     notice($('#member-message'), 'Anggota berhasil ditambahkan.', 'success');
-    event.currentTarget.reset();
+    formElement.reset();
     await loadMembers();
   } catch (error) {
     notice($('#member-message'), error.message, 'error');
+  } finally {
+    if (button) button.disabled = false;
   }
 });
 
@@ -779,9 +799,9 @@ async function init() {
     return;
   }
   if ($('#chat-history')) await loadChatHistory();
-  if ($('#products') || $('#inventory-table') || $('#stat-products') || $('#sale-product')) await loadProducts();
+  if ($('#products') || $('#inventory-table') || $('#stat-products') || $('#sale-product') || $('#transaction-product')) await loadProducts();
   renderCart();
-  if ($('#members-table')) await loadMembers();
+  if ($('#members-table') || $('#transaction-member')) await loadMembers();
   if ($('#transactions') || $('#dashboard-transactions') || $('#report-table')) await loadTransactions();
   updateReports();
 }
